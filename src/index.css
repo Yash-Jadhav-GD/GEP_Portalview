@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Premium client-name display animations ───────────────────────────── */
+
+/* Name entrance: rise + de-blur + settle */
+@keyframes nameIn {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    filter: blur(0);   }
+}
+
+/* Slow drifting ambient neon glow */
+@keyframes glowDrift {
+  0%, 100% { opacity: 0.45; transform: translate3d(0, 0, 0)    scale(1);    }
+  50%      { opacity: 0.85; transform: translate3d(0, -8px, 0) scale(1.12); }
+}
+
+/* Gentle breathing halo behind the active name */
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.7;  }
+}
+
+/* Luminous sweep across the top edge */
+@keyframes sheen {
+  0%   { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(220%); }
+}
+
+.animate-name-in  { animation: nameIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-glow-1   { animation: glowDrift 9s  ease-in-out infinite; }
+.animate-glow-2   { animation: glowDrift 11s ease-in-out infinite reverse; }
+.animate-glow-3   { animation: glowDrift 13s ease-in-out infinite; }
+.animate-halo     { animation: haloPulse 5s ease-in-out infinite; }
+.animate-sheen    { animation: sheen 7s ease-in-out infinite; }
+
+/* Hide scrollbars inside the glass surfaces while keeping scroll */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
